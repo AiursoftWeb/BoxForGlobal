@@ -44,3 +44,38 @@
 (hsts) {
 	header Strict-Transport-Security max-age=63072000
 }
+
+# Block unambiguous credential/secret/CMS probe paths at Caddy before any backend or OIDC redirect.
+(block_scanners) {
+	@scanner_probes path /.env /.env.* /.env~ /*/.env /*/.env.* /*/.env~ /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials /.git /.git/* /.git-credentials /.aws /.aws/* /.kube /.kube/* /.docker /.docker/* /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/* /phpinfo.php /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php /wp-login.php /wp-admin /wp-admin/* /xmlrpc.php
+	route @scanner_probes {
+		respond 404
+	}
+}
+
+# Ultra-conservative per-IP dynamic request rate limiting.
+# - Exempts private/internal ranges (container-to-container, CI, monitoring).
+# - Exempts static asset extensions so normal multi-tab browsing never triggers 429.
+# - Requires a globally unique zone prefix per site block (enforced by lint.py).
+(conservative_ratelimit) {
+	rate_limit {
+		zone {args[0]}_burst {
+			match {
+				not client_ip private_ranges
+				not path_regexp \.(?i:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|otf|mp4|webm|mp3|ogg|wav)$
+			}
+			key {client_ip}
+			events 200
+			window 10s
+		}
+		zone {args[0]}_sustained {
+			match {
+				not client_ip private_ranges
+				not path_regexp \.(?i:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|otf|mp4|webm|mp3|ogg|wav)$
+			}
+			key {client_ip}
+			events 600
+			window 1m
+		}
+	}
+}

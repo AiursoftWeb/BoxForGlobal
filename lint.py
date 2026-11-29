@@ -293,6 +293,48 @@ def process_file(path: str):
             for e in errs:
                 print(f"      - {e}")
 
+
+def check_caddy_ratelimit_zones(base_dir: str) -> bool:
+    """
+    Ensure every `import conservative_ratelimit <zone>` across all Caddy .conf
+    files supplies a valid, globally unique zone prefix (mholt/caddy-ratelimit
+    requires unique zone names across handler instances).
+    """
+    print("\n→ Caddy rate_limit zone 唯一性检查")
+    seen: dict[str, str] = {}
+    all_ok = True
+    pattern = re.compile(r'^\s*import\s+conservative_ratelimit(?:\s+(.*))?$')
+
+    for dirpath, _dirs, filenames in os.walk(base_dir):
+        if '.git' in dirpath.split(os.sep):
+            continue
+        for fn in sorted(filenames):
+            if not fn.endswith('.conf') or fn == 'cloudflare_ips.conf':
+                continue
+            fpath = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fpath, base_dir)
+            with open(fpath, encoding='utf-8') as f:
+                for lineno, raw in enumerate(f, 1):
+                    line = raw.split('#', 1)[0]
+                    m = pattern.match(line)
+                    if not m:
+                        continue
+                    arg = (m.group(1) or '').strip()
+                    if not arg or not re.fullmatch(r'[a-z0-9_]+', arg):
+                        print(f"  ❌ {rel}:{lineno} conservative_ratelimit 缺少合法的唯一 zone 名: {arg!r}")
+                        all_ok = False
+                        continue
+                    if arg in seen:
+                        print(f"  ❌ {rel}:{lineno} 重复的 rate_limit zone '{arg}' (已在 {seen[arg]} 使用)")
+                        all_ok = False
+                    else:
+                        seen[arg] = f"{rel}:{lineno}"
+
+    if all_ok:
+        print(f"  ✅ Caddy rate_limit zone 唯一性检查通过（共 {len(seen)} 个唯一站点区）")
+    return all_ok
+
+
 def main(root='./stage4'):
     for dirpath, _, filenames in os.walk(root):
         for fn in filenames:
@@ -302,6 +344,8 @@ def main(root='./stage4'):
     # FRP ↔ docker-compose port consistency (scans all stages)
     base_dir = os.path.normpath(os.path.join(root, '..'))
     check_frp_consistency(base_dir)
+    if not check_caddy_ratelimit_zones(base_dir):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
