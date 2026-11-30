@@ -253,6 +253,7 @@ images=(
     "aiursoft/moongladepure"
     "aiursoft/musictools"
     "aiursoft/shepherd-140fixed"
+    "aiursoft/swarm-watchdog"
     "aiursoft/stathub"
     "aiursoft/static"
     "aiursoft/template"
