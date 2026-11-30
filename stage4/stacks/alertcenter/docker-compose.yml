@@ -19,6 +19,17 @@ services:
       - Email__Password={{ALERTCENTER_SMTP_PASSWORD}}
       - Email__From=service@aiursoft.com
       - Email__RequireTls=true
+      - Sms__SecretId={{ALERTCENTER_SMS_SECRET_ID}}
+      - Sms__SecretKey={{ALERTCENTER_SMS_SECRET_KEY}}
+      - Sms__SmsSdkAppId={{ALERTCENTER_SMS_SDK_APP_ID}}
+      - Sms__SignName={{ALERTCENTER_SMS_SIGN_NAME}}
+      - Sms__Templates__NewIncident={{ALERTCENTER_SMS_TEMPLATE_NEW_INCIDENT}}
+      - Sms__Templates__Escalated={{ALERTCENTER_SMS_TEMPLATE_ESCALATED}}
+      - Sms__Templates__Mitigated={{ALERTCENTER_SMS_TEMPLATE_MITIGATED}}
+      - Sms__Templates__Resolved={{ALERTCENTER_SMS_TEMPLATE_RESOLVED}}
+      - Sms__Templates__Reopened={{ALERTCENTER_SMS_TEMPLATE_REOPENED}}
+      - Sms__Region=ap-guangzhou
+      - Sms__Endpoint=sms.tencentcloudapi.com
       - AppSettings__DefaultRole=Employees
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/alertcenter
