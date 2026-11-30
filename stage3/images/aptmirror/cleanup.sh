@@ -10,7 +10,7 @@ log() {
 log "开始执行 APT 元数据清理任务..."
 
 # --- 新增网络检查 ---
-UPSTREAM_CHECK_URL="http://ftp.sjtu.edu.cn/ubuntu/"
+UPSTREAM_CHECK_URL="http://ftp.fau.de/ubuntu/"
 log "正在检查上游 HTTP 连通性: $UPSTREAM_CHECK_URL..."
 
 # 使用 curl HEAD 检查上游 HTTP 是否真正可响应（避免 ICMP 可通但 HTTP 卡死时误删缓存）
