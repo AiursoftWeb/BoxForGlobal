@@ -21,10 +21,10 @@ services:
       - AppSettings__OIDC__ClientId={{STATHUB_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{STATHUB_CLIENT_SECRET}}
       - Logging__Clickhouse__Enabled=true
-      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=StathubLogs
       - MetricsExport__Enabled=true
-      - MetricsExport__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=StatHubMetrics
+      - MetricsExport__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=StatHubMetrics
     networks:
       - proxy_app
       - internal

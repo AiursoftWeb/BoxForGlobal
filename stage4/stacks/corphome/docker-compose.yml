@@ -29,7 +29,7 @@ services:
       - AppSettings__OIDC__ClientId={{CORPHOME_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{CORPHOME_CLIENT_SECRET}}
       - Logging__Clickhouse__Enabled=true
-      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=CorphomeLogs
     networks:
       - proxy_app

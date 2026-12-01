@@ -20,10 +20,10 @@ services:
       - AppSettings__Anthropic__CompletionApiUrl=https://ollama.aiursoft.com/v1/messages/
       - AppSettings__Anthropic__Model=aiursoft-instruct:latest
       - Logging__Clickhouse__Enabled=true
-      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=KanbanLogs
       - Clickhouse__Enabled=true
-      - Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password=123456;Database=AspNetCoreLogs
+      - Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Clickhouse__TableName=KanbanAuditLogs
     networks:
       - proxy_app
