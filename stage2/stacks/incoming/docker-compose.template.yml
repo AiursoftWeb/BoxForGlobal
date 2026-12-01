@@ -22,12 +22,14 @@ services:
           # Allows internal services to resolve these domains directly to Caddy
           # without needing to go through Cloudflare or modify /etc/hosts
           ---DOMAINS---
+      clickhouse_net: {}
     environment:
       # Cloudflare API token for Let's Encrypt DNS-01 challenge
       # Create token at: Cloudflare Dashboard -> My Profile -> API Tokens
       # Required permissions: Zone:DNS:Edit for target zones
       - CLOUDFLARE_API_TOKEN={{CLOUDFLARE_API_TOKEN}}
       - ALLOW_INCOMING_IPS=127.0.0.1
+      - CLICKHOUSE_PASSWORD={{CLICKHOUSE_PASSWORD}}
     volumes:
       - sites-data:/data
       - /swarm-vol/apkg-data/data/export:/data/apkg-export:ro
@@ -46,6 +48,8 @@ services:
 
   pysyncer:
     image: localhost:8080/box_starting/local_pysyncer
+    environment:
+      - CLICKHOUSE_PASSWORD={{CLICKHOUSE_PASSWORD}}
     networks:
       - clickhouse_net
     volumes:
