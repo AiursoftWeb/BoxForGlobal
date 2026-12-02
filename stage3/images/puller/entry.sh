@@ -269,7 +269,7 @@ images=(
     "containrrr/shepherd"
     "hacdias/webdav"
     "ghcr.io/anduin2017/how-to-cook:latest"
-    "ghcr.io/goauthentik/proxy:2026.8.5"
+    "ghcr.io/goauthentik/proxy:2026.8.7"
     "ghcr.io/thomiceli/opengist"
     "gitea/gitea"
     "grafana/grafana"
