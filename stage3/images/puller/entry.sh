@@ -264,7 +264,6 @@ images=(
     "artalk/artalk-go"
     "caddy"
     "caddy:builder"
-    "chocobozzz/peertube:production-bookworm"
     "chocobozzz/peertube:v8.3.2"
     "clickhouse/clickhouse-server"
     "containrrr/shepherd"
