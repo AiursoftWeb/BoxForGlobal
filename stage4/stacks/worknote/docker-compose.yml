@@ -1,0 +1,100 @@
+version: "3.9"
+
+services:
+  app:
+    depends_on:
+      - db
+    image: pubhub.aiursoft.com/aiursoft/docsviewer:latest
+    volumes:
+      - worknote-aspnet:/data/.aspnet/
+      - worknote-files:/data/files
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=worknote;Uid=worknote;Pwd={{WORKNOTE_MYSQL_PASSWORD}};
+      - ConnectionStrings__DbType=MySql
+      - Storage__Path=/data/files
+      - GlobalSettings__ProjectName=Aiursoft WorkNote
+      - GlobalSettings__DocsRepoUrl=https://gitlab.aiursoft.com/aiursoft/WorkNote.git
+      - GlobalSettings__DocsRepoAccessToken={{WORKNOTE_REPO_TOKEN}}
+      - GlobalSettings__RequireLoginToRead=true
+      - GlobalSettings__EnableComments=true
+      - GlobalSettings__OpenAiInstance=https://ollama.aiursoft.com/v1/chat/completions
+      - GlobalSettings__OpenAiLocalizationModel=aiursoft-localization:latest
+      - GlobalSettings__OpenAiApiToken={{WORKNOTE_OLLAMA_TOKEN}}
+      - GlobalSettings__EnableEmbeddingBasedSearch=true
+      - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
+      - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
+      - GlobalSettings__OpenAiAgentApiToken={{WORKNOTE_OLLAMA_TOKEN}}
+      - AppSettings__AuthProvider=OIDC
+      - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/worknote
+      - AppSettings__OIDC__ClientId={{WORKNOTE_CLIENT_ID}}
+      - AppSettings__OIDC__ClientSecret={{WORKNOTE_CLIENT_SECRET}}
+      - Logging__Clickhouse__Enabled=true
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
+      - Logging__Clickhouse__TableName=WorkNoteLogs
+    networks:
+      - proxy_app
+      - internal
+      - clickhouse_net
+    stop_grace_period: 20s
+    deploy:
+      labels:
+        shepherd.autoupdate: "true"
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+      update_config:
+        order: start-first
+        delay: 5s
+
+  db:
+    image: pubhub.aiursoft.com/mysql:9.7.0
+    command: --skip-log-bin
+    volumes:
+      - worknote-db:/var/lib/mysql
+    environment:
+      - MYSQL_RANDOM_ROOT_PASSWORD=true
+      - MYSQL_DATABASE=worknote
+      - MYSQL_USER=worknote
+      - MYSQL_PASSWORD={{WORKNOTE_MYSQL_PASSWORD}}
+    networks:
+      - internal
+    stop_grace_period: 60s
+    deploy:
+      labels:
+        shepherd.autoupdate: "true"
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+      update_config:
+        order: stop-first
+        delay: 60s
+
+volumes:
+  worknote-aspnet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/worknote-data/aspnet
+  worknote-files:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/worknote-data/files
+  worknote-db:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/worknote-data/mysql
+
+networks:
+  proxy_app:
+    external: true
+  clickhouse_net:
+    external: true
+  internal:
+    driver: overlay
