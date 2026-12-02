@@ -231,6 +231,7 @@ images=(
     "aiursoft/howtocookviewer"
     "aiursoft/kanban"
     "aiursoft/dms"
+    "aiursoft/licenseserver"
     "aiursoft/logwatchdog"
     "aiursoft/dotnetwatchdog"
     "aiursoft/moongladev2"

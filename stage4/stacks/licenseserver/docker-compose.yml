@@ -1,0 +1,92 @@
+version: "3.9"
+
+services:
+  app:
+    depends_on:
+      - db
+    image: pubhub.aiursoft.com/aiursoft/licenseserver:latest
+    volumes:
+      - licenseserver-aspnet:/data/.aspnet/
+      - licenseserver-files:/data/files
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=licenseserver;Uid=licenseserver;Pwd={{LICENSESERVER_MYSQL_PASSWORD}};
+      - ConnectionStrings__DbType=MySql
+      - Storage__Path=/data/files
+      - AppSettings__AuthProvider=OIDC
+      - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/licenseserver
+      - AppSettings__OIDC__ClientId={{LICENSESERVER_CLIENT_ID}}
+      - AppSettings__OIDC__ClientSecret={{LICENSESERVER_CLIENT_SECRET}}
+      - Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command=Warning
+      - Logging__Clickhouse__Enabled=true
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
+      - Logging__Clickhouse__TableName=LicenseServerLogs
+    networks:
+      - proxy_app
+      - internal
+      - clickhouse_net
+    stop_grace_period: 60s
+    deploy:
+      replicas: 1
+      labels:
+        shepherd.autoupdate: "true"
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+      update_config:
+        order: stop-first
+        delay: 60s
+      rollback_config:
+        order: stop-first
+
+  db:
+    image: pubhub.aiursoft.com/mysql:9.7.0
+    command: --skip-log-bin
+    volumes:
+      - licenseserver-db:/var/lib/mysql
+    environment:
+      - MYSQL_RANDOM_ROOT_PASSWORD=true
+      - MYSQL_DATABASE=licenseserver
+      - MYSQL_USER=licenseserver
+      - MYSQL_PASSWORD={{LICENSESERVER_MYSQL_PASSWORD}}
+    networks:
+      - internal
+    stop_grace_period: 60s
+    deploy:
+      labels:
+        shepherd.autoupdate: "true"
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+      update_config:
+        order: stop-first
+        delay: 60s
+
+volumes:
+  licenseserver-files:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/licenseserver-data/files
+  licenseserver-aspnet:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/licenseserver-data/aspnet
+  licenseserver-db:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /swarm-vol/licenseserver-data/mysql
+
+networks:
+  proxy_app:
+    external: true
+  clickhouse_net:
+    external: true
+  internal:
+    driver: overlay

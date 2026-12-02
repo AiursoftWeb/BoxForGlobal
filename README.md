@@ -57,6 +57,7 @@ Configure the private environment described in Configuration before deployment. 
 *   **Stage 4 (Apps):**
     *   `chessserver`: Signed-in chess games at `chess.aiursoft.com`.
     *   `dms`: Single-instance operations Controller with OIDC at `dms.aiursoft.com`; persistent workflow state and isolated MySQL/ClickHouse data.
+    *   `licenseserver`: AnduinOS 2 Pro license pool, activation API, and user device portal at `licenses.anduinos.com`.
     *   `alertcenter`: Alert management and on-call response at `alertcenter.aiursoft.com`.
     *   `manhours`, `wiki`, `www`: Static or lightweight web apps.
     *   `uptimekuma`: External monitoring of the other two boxes.
