@@ -19,6 +19,7 @@ services:
       - GlobalSettings__EnableComments=true
       - GlobalSettings__OpenAiInstance=https://ollama.aiursoft.com/v1/chat/completions
       - GlobalSettings__OpenAiLocalizationModel=aiursoft-localization:latest
+      - GlobalSettings__LocalizationLanguages=en-US,en-GB,zh-CN,zh-TW,zh-HK
       - GlobalSettings__OpenAiApiToken={{WORKNOTE_OLLAMA_TOKEN}}
       - GlobalSettings__EnableEmbeddingBasedSearch=true
       - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
