@@ -23,6 +23,7 @@ services:
       - Dms__BoxSecretAlerts__Endpoint=https://alertcenter.aiursoft.com
       - Dms__BoxSecretAlerts__ApiKey={{DMS_ALERTCENTER_API_KEY}}
       - Dms__BoxSecretAlerts__PublicOrigin=https://dms.aiursoft.com
+      - Dms__BoxSecretAlerts__AlertOnUnannotated=true
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/dms
       - AppSettings__OIDC__ClientId=dms-controller
