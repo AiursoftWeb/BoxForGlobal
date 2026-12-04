@@ -12,6 +12,8 @@ services:
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - Dms__StatePath=/data/dms-state
+      - Dms__SshAuthentication__Enabled=true
+      - Dms__SshAuthentication__Audience=https://dms.aiursoft.com/
       - Dms__LockboxEmail__Enabled=true
       - Dms__LockboxEmail__SmtpHost=mail.aiursoft.com
       - Dms__LockboxEmail__SmtpPort=587
