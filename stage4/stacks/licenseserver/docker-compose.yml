@@ -16,6 +16,10 @@ services:
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/licenseserver
       - AppSettings__OIDC__ClientId={{LICENSESERVER_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{LICENSESERVER_CLIENT_SECRET}}
+      - GlobalSettings__AlertCenter_Enabled=true
+      - GlobalSettings__AlertCenter_Endpoint=https://alertcenter.aiursoft.com
+      - GlobalSettings__AlertCenter_ApiKey={{LICENSESERVER_ALERTCENTER_API_KEY}}
+      - GlobalSettings__AlertCenter_PublicBaseUrl=https://licenses.anduinos.com
       - Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command=Warning
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
