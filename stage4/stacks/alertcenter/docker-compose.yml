@@ -32,7 +32,7 @@ services:
       - Sms__Endpoint=sms.tencentcloudapi.com
       - Voice__SecretId={{ALERTCENTER_VOICE_SECRET_ID}}
       - Voice__SecretKey={{ALERTCENTER_VOICE_SECRET_KEY}}
-      - Voice__VoiceSdkAppid={{ALERTCENTER_VOICE_SDK_APP_ID}}
+      - Voice__VoiceSdkAppid=1400826820
       - Voice__Templates__NewIncident=1485651
       - Voice__Templates__Escalated=1485652
       - Voice__Templates__Reopened=1485653
