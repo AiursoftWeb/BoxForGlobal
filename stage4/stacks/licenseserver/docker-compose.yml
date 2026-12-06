@@ -9,6 +9,8 @@ services:
       - licenseserver-aspnet:/data/.aspnet/
       - licenseserver-files:/data/files
     environment:
+      - ASPNETCORE_SHUTDOWNTIMEOUTSECONDS=50
+      - DOTNET_SHUTDOWNTIMEOUTSECONDS=50
       - ConnectionStrings__DefaultConnection=Server=db;Database=licenseserver;Uid=licenseserver;Pwd={{LICENSESERVER_MYSQL_PASSWORD}};
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files

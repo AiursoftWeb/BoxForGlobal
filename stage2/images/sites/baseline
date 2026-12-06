@@ -45,6 +45,11 @@
 	header Strict-Transport-Security max-age=63072000
 }
 
+(rollout_retry) {
+	lb_try_duration 30s
+	lb_try_interval 500ms
+}
+
 # Block unambiguous credential/secret/CMS probe paths at Caddy before any backend or OIDC redirect.
 (block_scanners) {
 	@scanner_probes path /.env /.env.* /.env~ /*/.env /*/.env.* /*/.env~ /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials /.git /.git/* /.git-credentials /.aws /.aws/* /.kube /.kube/* /.docker /.docker/* /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/* /phpinfo.php /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php /wp-login.php /wp-admin /wp-admin/* /xmlrpc.php
