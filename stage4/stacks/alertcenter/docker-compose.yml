@@ -9,6 +9,8 @@ services:
       - alertcenter-aspnet:/data/.aspnet/
       - alertcenter-files:/data/files
     environment:
+      - ASPNETCORE_SHUTDOWNTIMEOUTSECONDS=50
+      - DOTNET_SHUTDOWNTIMEOUTSECONDS=50
       - ConnectionStrings__DefaultConnection=Server=db;Database=alertcenter;Uid=alertcenter;Pwd={{ALERTCENTER_MYSQL_PASSWORD}};
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
