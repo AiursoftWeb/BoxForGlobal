@@ -254,6 +254,7 @@ images=(
     "aiursoft/moongladepure"
     "aiursoft/musictools"
     "aiursoft/shepherd-140fixed"
+    "aiursoft/pysyncer"
     "aiursoft/swarm-watchdog"
     "aiursoft/stathub"
     "aiursoft/static"
