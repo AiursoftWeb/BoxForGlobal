@@ -33,9 +33,9 @@ services:
       - Voice__SecretId={{ALERTCENTER_VOICE_SECRET_ID}}
       - Voice__SecretKey={{ALERTCENTER_VOICE_SECRET_KEY}}
       - Voice__VoiceSdkAppid={{ALERTCENTER_VOICE_SDK_APP_ID}}
-      - Voice__Templates__NewIncident={{ALERTCENTER_VOICE_TEMPLATE_NEW_INCIDENT}}
-      - Voice__Templates__Escalated={{ALERTCENTER_VOICE_TEMPLATE_ESCALATED}}
-      - Voice__Templates__Reopened={{ALERTCENTER_VOICE_TEMPLATE_REOPENED}}
+      - Voice__Templates__NewIncident=1485651
+      - Voice__Templates__Escalated=1485652
+      - Voice__Templates__Reopened=1485653
       - Voice__PlayTimes=2
       - Voice__Region=ap-guangzhou
       - Voice__Endpoint=vms.tencentcloudapi.com
