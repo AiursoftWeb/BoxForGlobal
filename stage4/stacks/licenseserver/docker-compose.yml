@@ -28,6 +28,14 @@ services:
       - GlobalSettings__Paddle_ProPriceId=pri_01m95f2ry1twvw12hpn37gc7gb
       - GlobalSettings__Paddle_ApiKey={{LICENSESERVER_PADDLE_API_KEY}}
       - GlobalSettings__Paddle_WebhookSecret={{LICENSESERVER_PADDLE_WEBHOOK_SECRET}}
+      - GlobalSettings__Smtp_Enabled=true
+      - GlobalSettings__Smtp_Host=mail.aiursoft.com
+      - GlobalSettings__Smtp_Port=587
+      - GlobalSettings__Smtp_EnableSsl=true
+      - GlobalSettings__Smtp_Username=service@aiursoft.com
+      - GlobalSettings__Smtp_Password={{LICENSESERVER_SMTP_PASSWORD}}
+      - GlobalSettings__Smtp_FromAddress=service@aiursoft.com
+      - GlobalSettings__Smtp_FromDisplayName=AnduinOS License Center
       - Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command=Warning
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
