@@ -22,6 +22,12 @@ services:
       - GlobalSettings__AlertCenter_Endpoint=https://alertcenter.aiursoft.com
       - GlobalSettings__AlertCenter_ApiKey={{LICENSESERVER_ALERTCENTER_API_KEY}}
       - GlobalSettings__AlertCenter_PublicBaseUrl=https://licenses.anduinos.com
+      - GlobalSettings__Paddle_Enabled=true
+      - GlobalSettings__Paddle_Environment=Sandbox
+      - GlobalSettings__Paddle_ClientToken=test_a9907c32cdf32abec670f801150
+      - GlobalSettings__Paddle_ProPriceId=pri_01m95f2ry1twvw12hpn37gc7gb
+      - GlobalSettings__Paddle_ApiKey={{LICENSESERVER_PADDLE_API_KEY}}
+      - GlobalSettings__Paddle_WebhookSecret={{LICENSESERVER_PADDLE_WEBHOOK_SECRET}}
       - Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command=Warning
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;Protocol=http;Port=8123;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
