@@ -51,9 +51,15 @@
 }
 
 # Block unambiguous credential/secret/CMS probe paths at Caddy before any backend or OIDC redirect.
+# Note: Caddy's `path` matcher uses Go's path.Match where `*` does not cross `/`, so arbitrary-depth
+# patterns (such as `/var/www/html/.env`, `/*/phpinfo.php`, or nested `/.git/*`) use `path_regexp`.
 (block_scanners) {
-	@scanner_probes path /.env /.env.* /.env~ /*/.env /*/.env.* /*/.env~ /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials /.git /.git/* /.git-credentials /.aws /.aws/* /.kube /.kube/* /.docker /.docker/* /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/* /phpinfo.php /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php /wp-login.php /wp-admin /wp-admin/* /xmlrpc.php
-	route @scanner_probes {
+	@scanner_probes_path path /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials /.git-credentials /.gitmodules /.github /.github/* /.envs /.envs/* /.config/gcloud /.config/gcloud/* /.dbeaver /.dbeaver/* /.gh/hosts.yml /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store /.python_history /.irb_history /.aider.conf.yml /id_rsa /id_rsa.pub /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/* /wp-login.php /wp-admin /wp-admin/* /wp-content /wp-content/* /wp-includes /wp-includes/* /wp-config /wp-config.* /wp-config-* /wp-config~ /xmlrpc.php /backup.sql /backup.sql.* /dump.sql /dump.sql.* /app/etc/env.php /sites/default/settings.php /config/mail.php /config/settings.inc.php /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php
+	@scanner_probes_re path_regexp (?i)(^|/)(\.(git|aws|kube|docker|ssh)(/|$)|(\.env([.~_-][^/]*)?|[^/]+\.env|phpinfo\.php|\.?config\.php([.~_][^/]*)?)$)
+	route @scanner_probes_path {
+		respond 404
+	}
+	route @scanner_probes_re {
 		respond 404
 	}
 }

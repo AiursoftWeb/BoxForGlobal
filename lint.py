@@ -336,6 +336,82 @@ def check_caddy_ratelimit_zones(base_dir: str) -> bool:
     return all_ok
 
 
+BLOCK_SCANNERS_EXEMPT_SITES = {
+    # IP-allowlisted exclusively to edge nodes (`@edge`) for WebDAV sync.
+    'apkg-dav.aiursoft.com',
+}
+
+
+def check_caddy_block_scanners(base_dir: str) -> bool:
+    """
+    Ensure `(block_scanners)` is defined in Caddy baseline with arbitrary-depth
+    `path_regexp` coverage and imported by every site block across all .conf
+    files (except explicitly allowlisted internal/edge-only sites).
+    """
+    print("\n→ Caddy block_scanners 覆盖检查")
+    all_ok = True
+    baseline_path = os.path.join(base_dir, 'stage2', 'images', 'sites', 'baseline')
+    if not os.path.exists(baseline_path):
+        print("  ⚠️ 未找到 stage2/images/sites/baseline，跳过")
+        return True
+
+    with open(baseline_path, encoding='utf-8') as f:
+        baseline_text = f.read()
+    if '(block_scanners)' not in baseline_text or 'path_regexp' not in baseline_text:
+        print("  ❌ stage2/images/sites/baseline 缺少 (block_scanners) 或任意深度 path_regexp 规则")
+        all_ok = False
+
+    checked_sites = 0
+    exempt_sites = 0
+    for dirpath, _dirs, filenames in os.walk(base_dir):
+        parts = dirpath.split(os.sep)
+        if '.git' in parts or 'Dist' in parts:
+            continue
+        for fn in sorted(filenames):
+            if not fn.endswith('.conf') or fn == 'cloudflare_ips.conf':
+                continue
+            fpath = os.path.join(dirpath, fn)
+            rel = os.path.relpath(fpath, base_dir)
+            with open(fpath, encoding='utf-8') as f:
+                lines = f.readlines()
+
+            i = 0
+            while i < len(lines):
+                code = lines[i].split('#', 1)[0].rstrip()
+                # Match top-level site block headers (no leading indentation, ending with '{')
+                if not code or code[0].isspace() or not code.endswith('{'):
+                    i += 1
+                    continue
+                header = code[:-1].strip()
+                if header.startswith('(') or header.startswith(':') or '.' not in header:
+                    i += 1
+                    continue
+                start_line = i + 1
+                depth = code.count('{') - code.count('}')
+                body_lines: list[str] = []
+                i += 1
+                while i < len(lines) and depth > 0:
+                    bc = lines[i].split('#', 1)[0]
+                    depth += bc.count('{') - bc.count('}')
+                    body_lines.append(bc)
+                    i += 1
+                if depth != 0:
+                    print(f"  ❌ {rel}:{start_line} 站点 '{header}' 花括号未闭合")
+                    all_ok = False
+                    continue
+                if header in BLOCK_SCANNERS_EXEMPT_SITES:
+                    exempt_sites += 1
+                    continue
+                checked_sites += 1
+                body_text = '\n'.join(body_lines)
+                if not re.search(r'^\s*import\s+block_scanners\b', body_text, re.MULTILINE):
+                    print(f"  ❌ {rel}:{start_line} 站点 '{header}' 未启用 import block_scanners")
+                    all_ok = False
+
+    if all_ok:
+        print(f"  ✅ Caddy block_scanners 覆盖检查通过（已覆盖 {checked_sites} 个站点，显式豁免 {exempt_sites} 个）")
+    return all_ok
+
 
 def check_caddy_rollout_retry(base_dir: str) -> bool:
     """
@@ -424,6 +500,8 @@ def main(root='./stage4'):
     base_dir = os.path.normpath(os.path.join(root, '..'))
     check_frp_consistency(base_dir)
     if not check_caddy_ratelimit_zones(base_dir):
+        sys.exit(1)
+    if not check_caddy_block_scanners(base_dir):
         sys.exit(1)
     if not check_caddy_rollout_retry(base_dir):
         sys.exit(1)
