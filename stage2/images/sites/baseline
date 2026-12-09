@@ -51,8 +51,32 @@
 }
 
 # Block unambiguous credential/secret/CMS probe paths at Caddy before any backend or OIDC redirect.
+# Note: in Caddy's `path` matcher, leading `*` (`*/.env`, `*/.git/*`) matches at any directory depth,
+# whereas `/*/.env` only matches a single directory level.
 (block_scanners) {
-	@scanner_probes path /.env /.env.* /.env~ /*/.env /*/.env.* /*/.env~ /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials /.git /.git/* /.git-credentials /.aws /.aws/* /.kube /.kube/* /.docker /.docker/* /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/* /phpinfo.php /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php /wp-login.php /wp-admin /wp-admin/* /xmlrpc.php
+	@scanner_probes {
+		# .env files at any depth (does not match /.environments.js or /foo.env.js)
+		path */.env */.env.* */.env~ */.env_* */.env-* *.env
+		# URL-encoded traversal probes
+		path /%2f%2eenv /%2f%2eenv.* /%2fbackend%2f%2eenv /%2f%2eaws%2fcredentials
+		# Secret dot-directories at any depth (does not match /repo.git/info/refs)
+		path */.git */.git/* */.aws */.aws/* */.kube */.kube/* */.docker */.docker/* */.ssh */.ssh/*
+		# Root secret files, histories & cloud credentials
+		path /.git-credentials /.gitmodules /.github /.github/* /.envs /.envs/*
+		path /.config/gcloud /.config/gcloud/* /.dbeaver /.dbeaver/* /.gh/hosts.yml
+		path /.npmrc /.pypirc /.netrc /.htpasswd /.htaccess /.DS_Store
+		path /.python_history /.irb_history /.aider.conf.yml /id_rsa /id_rsa.pub
+		# Debug & SQL dump probes
+		path /actuator /actuator/* /server-status /debug/vars /debug/pprof /debug/pprof/*
+		path /backup.sql /backup.sql.* /dump.sql /dump.sql.*
+		# PHP info / config probes (does not block /index.php for Nextcloud compatibility)
+		path */phpinfo.php */config.php */config.php.* */config.php~ */.config.php.*
+		path /php-info.php /php_info.php /_phpinfo.php /info.php /pi.php /i.php /test.php
+		path /app/etc/env.php /sites/default/settings.php /config/mail.php /config/settings.inc.php
+		# WordPress probes
+		path /wp-login.php /wp-admin /wp-admin/* /wp-content /wp-content/* /wp-includes /wp-includes/*
+		path /wp-config /wp-config.* /wp-config-* /wp-config~ /xmlrpc.php
+	}
 	route @scanner_probes {
 		respond 404
 	}
