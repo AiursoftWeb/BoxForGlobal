@@ -15,7 +15,7 @@ services:
       - GlobalSettings__ProjectName=Template Docs
       - GlobalSettings__DocsRepoUrl=https://github.com/AiursoftWeb/Template-Docs.git
       - GlobalSettings__OpenAiInstance=https://ollama.aiursoft.com/v1/chat/completions
-      - GlobalSettings__OpenAiLocalizationModel=aiursoft-localization:latest
+      - GlobalSettings__OpenAiLocalizationModel=aiursoft-background-jobs:latest
       - GlobalSettings__OpenAiApiToken={{TEMPLATEDOCS_OLLAMA_TOKEN}}
       - GlobalSettings__EnableEmbeddingBasedSearch=true
       - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
