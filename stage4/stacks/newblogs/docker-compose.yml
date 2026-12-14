@@ -28,6 +28,9 @@ x-v2-environment: &v2-environment
   GlobalSettings__OpenAiModel: aiursoft-background-jobs:latest
   GlobalSettings__OpenAiApiToken: "{{NEW_BLOGS_OLLAMA_TOKEN}}"
   GlobalSettings__EnableEmbeddingBasedSearch: "true"
+  GlobalSettings__OpenAiAgentInstance: https://ollama.aiursoft.com/v1/chat/completions
+  GlobalSettings__OpenAiAgentModel: aiursoft-instruct:latest
+  GlobalSettings__OpenAiAgentApiToken: "{{NEW_BLOGS_OLLAMA_TOKEN}}"
   Logging__Clickhouse__Enabled: "true"
   Logging__Clickhouse__ConnectionString: Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
 
@@ -50,6 +53,9 @@ services:
       GlobalSettings__OpenAiModel: aiursoft-background-jobs:latest
       GlobalSettings__OpenAiApiToken: "{{NEW_BLOGS_OLLAMA_TOKEN}}"
       GlobalSettings__EnableEmbeddingBasedSearch: "true"
+      GlobalSettings__OpenAiAgentInstance: https://ollama.aiursoft.com/v1/chat/completions
+      GlobalSettings__OpenAiAgentModel: aiursoft-instruct:latest
+      GlobalSettings__OpenAiAgentApiToken: "{{NEW_BLOGS_OLLAMA_TOKEN}}"
       Logging__Clickhouse__Enabled: "true"
       Logging__Clickhouse__ConnectionString: Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       Logging__Clickhouse__TableName: DvorakBlogLogs
