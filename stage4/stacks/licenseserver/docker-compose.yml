@@ -14,6 +14,7 @@ services:
       - ConnectionStrings__DefaultConnection=Server=db;Database=licenseserver;Uid=licenseserver;Pwd={{LICENSESERVER_MYSQL_PASSWORD}};
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
+      - LicensePool__AllowPreviewActivationCode=true
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/licenseserver
       - AppSettings__OIDC__ClientId={{LICENSESERVER_CLIENT_ID}}
