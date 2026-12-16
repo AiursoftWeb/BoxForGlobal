@@ -15,6 +15,9 @@ services:
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - LicensePool__AllowPreviewActivationCode=true
+      - LicensePool__CertificateNumberScale={{LICENSESERVER_COA_NUMBER_SCALE}}
+      - LicensePool__CertificateNumberOffset={{LICENSESERVER_COA_NUMBER_OFFSET}}
+      - LicensePool__CertificateNumberSalt={{LICENSESERVER_COA_NUMBER_SALT}}
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/licenseserver
       - AppSettings__OIDC__ClientId={{LICENSESERVER_CLIENT_ID}}
