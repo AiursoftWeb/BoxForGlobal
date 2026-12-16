@@ -32,6 +32,11 @@ services:
       - Sms__Templates__Reopened=2757174
       - Sms__Region=ap-guangzhou
       - Sms__Endpoint=sms.tencentcloudapi.com
+      - Voice__Provider=CustomDialer
+      - Voice__CustomDialer__Token={{ALERTCENTER_VOICE_DIALER_TOKEN}}
+      - Voice__CustomDialer__DispatchTimeoutSeconds=90
+      - Voice__CustomDialer__PlayTimes=3
+      - Voice__CustomDialer__RingTimeoutSeconds=45
       - AppSettings__DefaultRole=Employees
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/alertcenter
