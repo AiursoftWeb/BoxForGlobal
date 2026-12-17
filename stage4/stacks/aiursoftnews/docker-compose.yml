@@ -13,8 +13,10 @@ services:
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - GlobalSettings__TranslateDrafts=true
-      # Non-secret AI settings persisted in Git; bearer tokens (OpenAiApiToken, EmbeddingApiToken,
-      # OpenAiAgentApiToken) stay in aiursoftnews_db using dedicated OllamaGateway keys (Id=54/55).
+      # Non-secret AI settings persisted in Git. Background translation (OpenAiApiToken, Id=55,
+      # 1 req/50s throttled) and embedding (EmbeddingApiToken, Id=54) stay in aiursoftnews_db,
+      # while interactive Blog Assistant uses NEW_BLOGS_OLLAMA_TOKEN (Id=115, 20 req/15s) so
+      # multi-turn tool calls never hang behind slow translation.
       - GlobalSettings__OpenAiChatEndpoint=https://ollama.aiursoft.com/v1/chat/completions
       - GlobalSettings__OpenAiModel=aiursoft-background-jobs:latest
       - GlobalSettings__EmbeddingOllamaInstance=https://ollama.aiursoft.com
@@ -23,6 +25,7 @@ services:
       - GlobalSettings__AllowAnonymousAgent=true
       - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
       - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
+      - GlobalSettings__OpenAiAgentApiToken={{NEW_BLOGS_OLLAMA_TOKEN}}
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/news-center/
       - AppSettings__OIDC__ClientId={{NEWS_CENTER_CLIENT_ID}}
