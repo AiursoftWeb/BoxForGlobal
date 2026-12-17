@@ -13,6 +13,16 @@ services:
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - GlobalSettings__TranslateDrafts=true
+      # Non-secret AI settings persisted in Git; bearer tokens (OpenAiApiToken, EmbeddingApiToken,
+      # OpenAiAgentApiToken) stay in aiursoftnews_db using dedicated OllamaGateway keys (Id=54/55).
+      - GlobalSettings__OpenAiChatEndpoint=https://ollama.aiursoft.com/v1/chat/completions
+      - GlobalSettings__OpenAiModel=aiursoft-background-jobs:latest
+      - GlobalSettings__EmbeddingOllamaInstance=https://ollama.aiursoft.com
+      - GlobalSettings__EmbeddingModel=bge-m3:latest
+      - GlobalSettings__EnableEmbeddingBasedSearch=true
+      - GlobalSettings__AllowAnonymousAgent=true
+      - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
+      - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/news-center/
       - AppSettings__OIDC__ClientId={{NEWS_CENTER_CLIENT_ID}}
