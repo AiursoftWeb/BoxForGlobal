@@ -60,6 +60,7 @@ services:
       update_config:
         order: stop-first
         delay: 60s
+        failure_action: rollback
       rollback_config:
         order: stop-first
 
