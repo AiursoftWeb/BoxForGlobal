@@ -38,6 +38,9 @@ services:
       - AppSettings__ASR__AsrMaxEmptyRetryCount=10
       - AppSettings__ExportPath=/export
       - AppSettings__Agent__Endpoint=http://agent:8000/ask
+      - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
+      - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
+      - GlobalSettings__OpenAiAgentApiToken={{EMPL_AGENT_KEY}}
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=EmployeeCenterLogs
