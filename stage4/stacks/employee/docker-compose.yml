@@ -8,7 +8,6 @@ services:
     volumes:
       - employeecenter-aspnet:/data/.aspnet/
       - employeecenter-files:/data/files
-      - employeecenter-context:/export
     environment:
       - ConnectionStrings__DefaultConnection=Server=db;Database=mth;Uid=mth;Pwd=<mth_password>;
       - ConnectionStrings__DbType=MySql
@@ -36,11 +35,10 @@ services:
       - AppSettings__ASR__TimeoutSeconds=7200
       - AppSettings__ASR__AsrMaxRetryCount=30
       - AppSettings__ASR__AsrMaxEmptyRetryCount=10
-      - AppSettings__ExportPath=/export
-      - AppSettings__Agent__Endpoint=http://agent:8000/ask
       - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
       - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
       - GlobalSettings__OpenAiAgentApiToken={{EMPL_AGENT_KEY}}
+      - GlobalSettings__OpenAiBackgroundModel=aiursoft-background-jobs:latest
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=EmployeeCenterLogs
@@ -48,30 +46,6 @@ services:
       - proxy_app
       - internal
       - clickhouse_net
-      - agent
-    stop_grace_period: 20s
-    deploy:
-      labels:
-        shepherd.autoupdate: "true"
-      resources:
-        limits:
-          cpus: "2.0"
-          memory: 2G
-      update_config:
-        order: start-first
-        delay: 5s
-
-  agent:
-    image: pubhub.aiursoft.com/aiursoft/folderagent:latest
-    volumes:
-      - employeecenter-context:/import:ro
-    environment:
-      - ANTHROPIC_API_KEY={{EMPL_AGENT_KEY}}
-      - ANTHROPIC_BASE_URL=https://ollama.aiursoft.com
-      - CLAUDE_MODEL=aiursoft-super:latest
-      - PROVIDER=claude
-    networks:
-      - agent
     stop_grace_period: 20s
     deploy:
       labels:
@@ -121,12 +95,6 @@ volumes:
       type: none
       o: bind
       device: /swarm-vol/employeecenter-data/aspnet
-  employeecenter-context:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /swarm-vol/employeecenter-data/context
   employeecenter-db:
     driver: local
     driver_opts:
@@ -140,6 +108,4 @@ networks:
   clickhouse_net:
     external: true
   internal:
-    driver: overlay
-  agent:
     driver: overlay
