@@ -4,7 +4,7 @@
 		"rootDirectory": "/data",
 		"dedupe": true,
 		"gc": true,
-		"gcInterval": "72h",
+		"gcInterval": "12h",
 		"retention": {
 			"dryRun": false,
 			"delay": "24h",
