@@ -230,6 +230,7 @@ images=(
     "aiursoft/nupkg"
     "aiursoft/howtocookviewer"
     "aiursoft/kanban"
+    "aiursoft/kahla"
     "aiursoft/dms"
     "aiursoft/licenseserver"
     "aiursoft/logwatchdog"
