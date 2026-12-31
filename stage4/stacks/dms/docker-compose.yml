@@ -28,6 +28,10 @@ services:
       - Dms__BoxSecretAlerts__ApiKey={{DMS_ALERTCENTER_API_KEY}}
       - Dms__BoxSecretAlerts__PublicOrigin=https://dms.aiursoft.com
       - Dms__BoxSecretAlerts__AlertOnUnannotated=true
+      - Dms__AuthentikSecurityDriftAlerts__Enabled=true
+      - Dms__AuthentikSecurityDriftAlerts__Endpoint=https://alertcenter.aiursoft.com
+      - Dms__AuthentikSecurityDriftAlerts__ApiKey={{DMS_AUTHENTIK_DRIFT_ALERTCENTER_API_KEY}}
+      - Dms__AuthentikSecurityDriftAlerts__PublicOrigin=https://dms.aiursoft.com
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/dms
       - AppSettings__OIDC__ClientId=dms-controller
