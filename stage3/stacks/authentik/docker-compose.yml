@@ -117,6 +117,7 @@ services:
       AUTHENTIK_POSTGRESQL__USER: authentik_pg_user
       AUTHENTIK_POSTGRESQL__NAME: authentik
       AUTHENTIK_POSTGRESQL__PASSWORD: {{AUTHENTIK_PG_PASS}}
+      AUTHENTIK_ALERTCENTER_API_KEY: {{AUTHENTIK_ALERTCENTER_API_KEY}}
     # `user: root` and the docker socket volume are optional.
     # See more for the docker socket integration here:
     # https://goauthentik.io/docs/outposts/integrations/docker
