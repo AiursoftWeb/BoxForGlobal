@@ -32,6 +32,7 @@ services:
       - Dms__AuthentikSecurityDriftAlerts__Endpoint=https://alertcenter.aiursoft.com
       - Dms__AuthentikSecurityDriftAlerts__ApiKey={{DMS_AUTHENTIK_DRIFT_ALERTCENTER_API_KEY}}
       - Dms__AuthentikSecurityDriftAlerts__PublicOrigin=https://dms.aiursoft.com
+      - Dms__AuthentikSecurityDriftAlerts__TargetMachineIds__0=69a58ba0-2944-4e24-b34f-32d1d1338155
       - AppSettings__AuthProvider=OIDC
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/dms
       - AppSettings__OIDC__ClientId=dms-controller
