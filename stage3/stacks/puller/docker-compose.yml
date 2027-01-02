@@ -9,6 +9,7 @@ services:
       - DOCKER_PASSWORD={{PUBLIC_DOCKER_HUB_PASSWORD}}
       - DOCKERHUB_USERNAME={{DOCKERHUB_USERNAME}}
       - DOCKERHUB_PASSWORD={{DOCKERHUB_PASSWORD}}
+      - SKIP_IF_SYNCED_HOURS=0
     volumes:
       - sync_records:/app/sync_records
       - run_logs:/app/run_logs
